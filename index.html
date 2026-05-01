@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de Servicios — Savai Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #daddc5;
+    --warm: #eff3e7;
+    --terracotta: #283a2c;
+    --deep: #0e0f19;
+    --mid: #4a5c4e;
+    --light: #f7f8f3;
+    --accent: #283a2c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--light);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 34px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .header-left h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+
+  .header-left h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .header-left p {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--mid);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    text-align: right;
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+
+  /* INTRO */
+  .intro {
+    display: flex;
+    margin-bottom: 36px;
+    flex-direction: column;
+  }
+
+  .intro .role-tag {
+    display: inline-block;
+    background: var(--terracotta);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    width: max-content;
+  }
+
+  .intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.4;
+    max-width: 580px;
+    margin-bottom: 16px;
+  }
+
+  .intro p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* STRATEGY */
+  .strategy {
+    margin-bottom: 48px;
+    border: 1px solid var(--warm);
+    border-radius: 12px;
+    padding: 28px 32px;
+    background: white;
+  }
+
+  .strategy h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 4px;
+  }
+
+  .strategy .strategy-source {
+    font-size: 11px;
+    color: var(--mid);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .strategy-item {
+    background: var(--warm);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .strategy-item .format {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+
+  .strategy-item .freq {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+  }
+
+  .strategy-item .why {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  .strategy-note {
+    font-size: 12px;
+    color: var(--mid);
+    font-style: italic;
+    line-height: 1.6;
+    border-top: 1px solid var(--warm);
+    padding-top: 14px;
+  }
+
+  /* WHAT'S INCLUDED */
+  .includes {
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+
+  .includes h3 {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 16px;
+  }
+
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .include-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .include-item span.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .text-packages {
+    margin-left: 10px;
+  }
+
+  /* PACKAGES */
+  .packages-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 24px;
+    color: var(--deep);
+  }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .package {
+    border: 1px solid var(--warm);
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+    background: white;
+    transition: box-shadow 0.2s;
+  }
+
+  .package.featured {
+    border-color: var(--terracotta);
+    background: var(--terracotta);
+    color: white;
+  }
+
+  .package.featured .pkg-label,
+  .package.featured .pkg-desc,
+  .package.featured .pkg-benefit,
+  .package.featured .feature-item {
+    color: rgba(255,255,255,0.7);
+  }
+
+  .package.featured .pkg-name,
+  .package.featured .pkg-price,
+  .package.featured .feature-item strong {
+    color: white;
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--terracotta);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .pkg-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+
+  .pkg-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .pkg-price {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--terracotta);
+    margin-bottom: 4px;
+  }
+
+  .package.featured .pkg-price {
+    color: #daddc5;
+  }
+
+  .pkg-period {
+    font-size: 11px;
+    color: var(--mid);
+    margin-bottom: 20px;
+  }
+
+  .package.featured .pkg-period {
+    color: rgba(255,255,255,0.5);
+  }
+
+  .pkg-desc {
+    font-size: 12.5px;
+    color: var(--mid);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .package.featured .pkg-desc {
+    border-bottom-color: rgba(255,255,255,0.15);
+  }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+
+  .feature-item {
+    font-size: 12.5px;
+    color: var(--mid);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+
+  .feature-item strong {
+    color: var(--deep);
+    font-weight: 500;
+  }
+
+  .check {
+    color: var(--terracotta);
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .package.featured .check {
+    color: #daddc5;
+  }
+
+  .pkg-benefit {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--mid);
+    line-height: 1.5;
+    padding-top: 16px;
+    border-top: 1px solid var(--warm);
+  }
+
+  .package.featured .pkg-benefit {
+    border-top-color: rgba(255,255,255,0.15);
+  }
+
+  /* ADD-ON */
+  .addon {
+    border: 1px dashed var(--warm);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+    background: white;
+  }
+
+  .addon-left h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .addon-left p {
+    font-size: 12.5px;
+    color: var(--mid);
+  }
+
+  .addon-price {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--terracotta);
+    white-space: nowrap;
+  }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    padding-top: 32px;
+    border-top: 1px solid var(--warm);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .footer-note p {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  .footer-note .date {
+    font-size: 12px;
+    color: var(--mid);
+    text-align: right;
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 40px 20px; }
+    .packages { grid-template-columns: 1fr; }
+    .includes-grid { grid-template-columns: 1fr; }
+    .header { flex-direction: column; gap: 16px; }
+    .header-right { text-align: left; }
+    .addon { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .strategy-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Propuesta de<br><em>Servicios</em></h1>
+      <p>Content Strategist & Designer — Instagram</p>
+    </div>
+    <div class="header-right">
+      Presupuesto para<br>
+      <strong>Victoria Uribe · Savai Travel</strong><br>
+      Toronto, Canadá<br>
+      Abril 2026<br><br>
+      <strong>Daniela Martínez</strong>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <img src="./assets/Savai Logo Icon_Forest.png" alt="Savai Travel Logo" style="width: 120px; margin-bottom: 20px;">
+    <div class="role-tag">Content Strategist & Designer</div>
+    <p>Considerando que ya has recorrido más de 60 países, que tienes guías escritas con voz propia, ideas y reseñas reales de clientes, el trabajo consistiría en organizar todo eso y convertirlo en contenido de calidad utilizando Instagram como portafolio, de una manera que se vea consistente y auténtica, con la finalidad de tener una fuerte presencia en redes sociales. Una presencia constante genera confianza en los usuarios, fortalece tu credibilidad como experta en viajes y ayuda a construir una comunidad comprometida que, con el tiempo y enfocándonos en un público específico, puede traducirse en más clientes.</p>
+  </div>
+
+  <!-- STRATEGY -->
+  <div class="strategy">
+    <h3>Frecuencia ideal según el algoritmo de Instagram 2026</h3>
+    <p class="strategy-source">Fuentes: Hopper HQ, Genviral (análisis de 2M+ publicaciones), Social Insider & declaraciones de Adam Mosseri, Head of Instagram — 2026</p>
+    <div class="strategy-grid">
+      <div class="strategy-item">
+        <p class="format">Feed (posts & carruseles)</p>
+        <p class="freq">3–5 × semana</p>
+        <p class="why">Construye identidad visual y presencia de marca. Los carruseles tienen la tasa de guardado más alta de todos los formatos, lo que le indica al algoritmo que el contenido es valioso.</p>
+      </div>
+      <div class="strategy-item">
+        <p class="format">Reels</p>
+        <p class="freq">2–4 × semana</p>
+        <p class="why">El 60% de las visualizaciones provienen de personas que aún no te siguen. Es el formato con mayor alcance orgánico y la principal herramienta para atraer clientes nuevos en 2026.</p>
+      </div>
+      <div class="strategy-item">
+        <p class="format">Stories</p>
+        <p class="freq">1–2 × día mínimo</p>
+        <p class="why">Mantienen la relación con tus seguidores actuales, reducen los unfollows y generan el engagement diario que el algoritmo necesita para seguir distribuyendo tu contenido.</p>
+      </div>
+    </div>
+    <p class="strategy-note">* La consistencia supera a la frecuencia: publicar 3 veces por semana de forma constante supera siempre a publicar 10 veces de forma irregular. El algoritmo premia las cuentas activas y predecibles.</p>
+  </div>
+
+  <!-- WHAT'S INCLUDED IN ALL PLANS -->
+  <div class="includes">
+    <h3>Todos los paquetes incluyen</h3>
+    <div class="includes-grid">
+      <div class="include-item"><span class="dot"></span><p class="text-packages">Grilla mensual planificada y organizada</p></div>
+      <div class="include-item"><span class="dot"></span><p class="text-packages">Concepto visual coherente con tu logo y tipografía</p></div>
+      <div class="include-item"><span class="dot"></span><p class="text-packages">Diseño de posts listos para publicar</p></div>
+      <div class="include-item"><span class="dot"></span><p class="text-packages">Cobertura de reel (cover + estructura visual)</p></div>
+      <div class="include-item"><span class="dot"></span><p class="text-packages">Entrega semanal de contenido</p></div>
+      <div class="include-item"><span class="dot"></span><p class="text-packages">Revisión y ajustes incluidos</p></div>
+    </div>
+  </div>
+
+  <!-- PACKAGES -->
+  <p class="packages-title">Elige tu paquete</p>
+  <div class="packages">
+
+    <!-- STARTER -->
+    <div class="package">
+      <p class="pkg-label">Paquete 01</p>
+      <p class="pkg-name">Starter</p>
+      <p class="pkg-price">$650 CAD</p>
+      <p class="pkg-period">por mes</p>
+      <p class="pkg-desc">Ideal para arrancar con presencia consistente sin sobrecargar el flujo de trabajo.</p>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="check">✓</span><span><strong>8 posts estáticos</strong> / mes (2× semana)</span></li>
+        <li class="feature-item"><span class="check">✓</span><span><strong>2 reels</strong> / mes (cover + estructura)</span></li>
+        <li class="feature-item"><span class="check">✓</span><span><strong>Grilla mensual</strong> organizada</span></li>
+        <li class="feature-item"><span class="check">✓</span><span>Días estratégicos: <strong>mar & jue</strong></span></li>
+        <li class="feature-item"><span class="check">✓</span><span>Stories: no incluidas</span></li>
+      </ul>
+      <p class="pkg-benefit">"Empiezas a verte consistente sin comprometer tiempo ni presupuesto."</p>
+    </div>
+
+    <!-- GROWTH — FEATURED -->
+    <div class="package featured">
+      <div class="featured-badge">Recomendado</div>
+      <p class="pkg-label">Paquete 02</p>
+      <p class="pkg-name">Growth</p>
+      <p class="pkg-price">$950 CAD</p>
+      <p class="pkg-period">por mes</p>
+      <p class="pkg-desc">El equilibrio perfecto entre presencia, alcance y sostenibilidad. Diseñado para crecer.</p>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="check">✓</span><span><strong>12 posts estáticos</strong> / mes (3× semana)</span></li>
+        <li class="feature-item"><span class="check">✓</span><span><strong>4 reels</strong> / mes (1× semana)</span></li>
+        <li class="feature-item"><span class="check">✓</span><span><strong>Grilla mensual</strong> con estrategia de contenido</span></li>
+        <li class="feature-item"><span class="check">✓</span><span>Días estratégicos: <strong>lun, mié & vie</strong></span></li>
+        <li class="feature-item"><span class="check">✓</span><span>Stories: add-on disponible</span></li>
+      </ul>
+      <p class="pkg-benefit">"Con 4 reels mensuales el algoritmo trabaja para ti. Así crecen las cuentas hoy."</p>
+    </div>
+
+    <!-- PRO -->
+    <div class="package">
+      <p class="pkg-label">Paquete 03</p>
+      <p class="pkg-name">Pro</p>
+      <p class="pkg-price">$1,300 CAD</p>
+      <p class="pkg-period">por mes</p>
+      <p class="pkg-desc">Presencia diaria con contenido diverso, stories incluidas y máxima consistencia visual.</p>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="check">✓</span><span><strong>16 posts estáticos</strong> / mes (4× semana)</span></li>
+        <li class="feature-item"><span class="check">✓</span><span><strong>4 reels</strong> / mes (1× semana)</span></li>
+        <li class="feature-item"><span class="check">✓</span><span><strong>Grilla mensual</strong> completa + estrategia</span></li>
+        <li class="feature-item"><span class="check">✓</span><span>Días estratégicos: <strong>lun, mar, jue & vie</strong></span></li>
+        <li class="feature-item"><span class="check">✓</span><span><strong>8 stories diseñadas</strong> / mes incluidas</span></li>
+      </ul>
+      <p class="pkg-benefit">"Para quien quiere que su IG se sienta como una marca de viajes de lujo, todos los días."</p>
+    </div>
+
+  </div>
+
+  <!-- ADD-ON -->
+  <div class="addon">
+    <div class="addon-left">
+      <h4>Add-on: Stories diseñadas</h4>
+      <p>8 stories por mes — para mantener conexión, crear engagement con seguidores existentes y fomentar la interacción, con el objetivo de ir formando una comunidad sólida. Disponible en Starter y Growth.</p>
+    </div>
+    <div class="addon-price">+$150 CAD/mes</div>
+  </div>
+
+  <!-- FOOTER NOTE -->
+  <div class="footer-note">
+    <p>Este presupuesto no incluye community management ni respuesta de mensajes. El contenido estará sujeto a cambios de días y horarios dependiendo de las actualizaciones de los algoritmos de Instagram, respetando siempre la cantidad de días acordados. Precios en CAD, abiertos a conversación más adelante.</p>
+    <div class="date">Válido hasta<br>Mayo 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
